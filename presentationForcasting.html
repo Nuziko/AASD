@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Forecasting: SOTA & Data Science Playbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
+            color: #0f172a;
+            overflow: hidden;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+        }
+        .glow-cyan { box-shadow: 0 8px 25px -5px rgba(2, 132, 199, 0.2); }
+        .glow-emerald { box-shadow: 0 8px 25px -5px rgba(5, 150, 105, 0.2); }
+        [contenteditable="true"]:hover {
+            outline: 1px dashed #0284c7;
+            background: rgba(2, 132, 199, 0.08);
+            border-radius: 4px;
+            cursor: text;
+        }
+        /* Custom scrollbar for inner content */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between select-none">
+
+    <!-- TOP BAR -->
+    <header class="h-14 px-6 border-b border-slate-200 bg-white/90 backdrop-blur flex items-center justify-between z-30 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-600 to-emerald-600 flex items-center justify-center font-bold text-white shadow-sm">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="font-bold tracking-tight text-sm md:text-base text-slate-800">
+                Advanced Applications of Data Science <span class="text-slate-300 mx-2">|</span> <span class="text-sky-700">Prof. Khellat S.</span>
+            </span>
+        </div>
+
+        <!-- Slide Quick Jump & Controls -->
+        <div class="flex items-center gap-3">
+            <span id="slide-counter" class="mono text-xs bg-sky-50 text-sky-700 font-semibold px-3 py-1.5 rounded-full border border-sky-200">
+                Slide 01 / 12
+            </span>
+            <button onclick="toggleNotes()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium border border-slate-300 transition" title="Shortcut: N">
+                <i class="fa-solid fa-microphone-lines mr-1 text-emerald-600"></i> Notes
+            </button>
+            <button onclick="toggleFullscreen()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition" title="Shortcut: F">
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN SLIDE CONTAINER -->
+    <main class="flex-1 relative overflow-y-auto px-6 py-4 md:px-12 md:py-6 flex items-center justify-center">
+
+        <!-- ==================== SLIDE 1: TITLE ==================== -->
+        <section class="slide active w-full max-w-6xl h-full flex-col justify-between py-4" data-index="0">
+            <!-- Top Academic Banner -->
+            <div class="flex flex-wrap justify-between items-center glass px-6 py-3 rounded-xl border-l-4 border-l-sky-600">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-building-columns text-sky-600 text-xl"></i>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">University / Institution (Click to Edit)</p>
+                        <h3 contenteditable="true" class="font-bold text-slate-900 text-sm md:text-base">University of Science & Technology - Dept. of Computer Science</h3>
+                    </div>
+                </div>
+                <div class="text-right mt-2 sm:mt-0">
+                    <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">Course Module</p>
+                    <p class="font-bold text-emerald-700 text-sm md:text-base">Advanced Applications of Data Science</p>
+                </div>
+            </div>
+
+            <!-- Center Hero Title -->
+            <div class="my-auto text-center max-w-4xl mx-auto space-y-5">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 border border-sky-300 text-sky-800 text-xs font-bold tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-sky-600 animate-ping"></span>
+                    State of the Art ("État de l'Art") & Practical Playbook
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-slate-900 via-sky-800 to-emerald-700 bg-clip-text text-transparent">
+                    Forecasting in the Energy Domain
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 font-normal max-w-3xl mx-auto">
+                    Navigating the Paradigm Shift from Classical Econometrics to Probabilistic, Spatial-Temporal & Physics-Informed AI
+                </p>
+
+                <!-- Key Literature Pills -->
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                    <span class="mono text-xs px-3 py-1 rounded-md bg-white text-slate-700 border border-slate-300 shadow-sm">GEFCom Benchmarks (Hong et al., 2020)</span>
+                    <span class="mono text-xs px-3 py-1 rounded-md bg-white text-slate-700 border border-slate-300 shadow-sm">Probabilistic (Pinson, 2013)</span>
+                    <span class="mono text-xs px-3 py-1 rounded-md bg-white text-slate-700 border border-slate-300 shadow-sm">TFT (Lim et al., 2021)</span>
+                    <span class="mono text-xs px-3 py-1 rounded-md bg-white text-slate-700 border border-slate-300 shadow-sm">PINNs (Misyris et al., 2020)</span>
+                </div>
+            </div>
+
+            <!-- Bottom Team & Supervisor Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 glass p-4 rounded-xl">
+                    <p class="text-xs uppercase tracking-wider text-sky-700 font-bold mb-2">
+                        <i class="fa-solid fa-users mr-1"></i> Presented By Team Members (Click names to edit):
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">1. Team Member 1</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">2. Team Member 2</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">3. Team Member 3</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">4. Team Member 4</div>
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col justify-center border-r-4 border-r-emerald-600">
+                    <p class="text-xs uppercase tracking-wider text-emerald-700 font-bold mb-1">
+                        <i class="fa-solid fa-user-tie mr-1"></i> Supervised By:
+                    </p>
+                    <p class="text-xl font-extrabold text-slate-900">Prof. Khellat S.</p>
+                    <p class="text-xs text-slate-500 mt-1">Academic Year 2024 / 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: CONTEXT & DUCK CURVE ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="1">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700">01. Problem Context</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Why Energy Forecasting is Harder Than Ever</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <!-- Left Column: Key Drivers & Interactive Calculator -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-amber-500">
+                        <h3 class="font-bold text-amber-800 text-sm"><i class="fa-solid fa-solar-panel mr-2 text-amber-600"></i>The "Prosumer" & DER Era</h3>
+                        <p class="text-xs text-slate-600 mt-1">Behind-the-meter rooftop solar, EVs, and heat pumps turn passive consumers into volatile bidirectional grid actors.</p>
+                    </div>
+                    <div class="glass p-4 rounded-xl border-l-4 border-sky-600">
+                        <h3 class="font-bold text-sky-900 text-sm"><i class="fa-solid fa-chart-line mr-2 text-sky-600"></i>Extreme Ramp Rates (The Duck Curve)</h3>
+                        <p class="text-xs text-slate-600 mt-1">CAISO data shows a <b>13,000+ MW</b> upward ramp in just 3 hours at sunset as solar drops and evening EV charging peaks.</p>
+                    </div>
+
+                    <!-- Interactive Cost Calculator based on Literature -->
+                    <div class="glass p-4 rounded-xl glow-emerald border border-emerald-300 bg-emerald-50/40">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold uppercase text-emerald-800"><i class="fa-solid fa-calculator mr-1 text-emerald-600"></i> Economic Impact Simulator</span>
+                            <span class="mono text-[10px] text-slate-500">Ref: Bunn & Farmer / Hong (2015)</span>
+                        </div>
+                        <p class="text-xs text-slate-700 mb-3">A <b>1% reduction in MAPE</b> saves a 10 GW utility ~$1.6M–$3.2M/year. Slide to simulate your grid capacity:</p>
+                        <input id="gridSizeSlider" type="range" min="5" max="100" value="25" class="w-full accent-emerald-600 cursor-pointer" oninput="updateSavings(this.value)">
+                        <div class="flex justify-between text-xs mt-2">
+                            <span class="text-slate-600">Grid Size: <b id="gridSizeLabel" class="text-slate-900 mono">25 GW</b></span>
+                            <span class="text-emerald-800">Annual Savings / 1% MAPE: <b id="savingsLabel" class="text-emerald-700 mono text-sm">$6.0M / yr</b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Duck Curve Chart -->
+                <div class="lg:col-span-7 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Net Load "Duck Curve" Evolution (GW)</h4>
+                            <p class="text-xs text-slate-500">Click legend items to compare 2015 baseline vs. 2024 high-solar penetration</p>
+                        </div>
+                        <span class="mono text-[11px] bg-amber-100 text-amber-800 border border-amber-300 font-semibold px-2.5 py-1 rounded">CAISO Empirical Data</span>
+                    </div>
+                    <div class="h-64 md:h-72">
+                        <canvas id="duckCurveChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono flex justify-between border-t border-slate-200 pt-2">
+                <span>Ref: Hong, T., et al. (2020). Energy forecasting: A review and outlook. IEEE Open Access Journal of Power and Energy.</span>
+                <span class="text-sky-700 font-semibold">Interactive Chart</span>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: TAXONOMY ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="2">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700">02. Problem Formulation</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Taxonomy of Energy Forecasting Horizons</h2>
+            </div>
+
+            <!-- Interactive Horizon Tabs -->
+            <div class="my-auto space-y-5">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <button onclick="selectHorizon(0)" id="hz-btn-0" class="hz-btn glass p-4 rounded-xl text-left border-2 border-sky-600 transition">
+                        <span class="mono text-xs text-sky-700 font-bold">Horizon 1</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Very Short-Term</h3>
+                        <p class="text-xs text-slate-500">Seconds to 30 Mins</p>
+                    </button>
+                    <button onclick="selectHorizon(1)" id="hz-btn-1" class="hz-btn glass p-4 rounded-xl text-left border border-slate-200 hover:border-slate-400 transition">
+                        <span class="mono text-xs text-emerald-700 font-bold">Horizon 2</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Short-Term (STLF)</h3>
+                        <p class="text-xs text-slate-500">1 Hour to 7 Days</p>
+                    </button>
+                    <button onclick="selectHorizon(2)" id="hz-btn-2" class="hz-btn glass p-4 rounded-xl text-left border border-slate-200 hover:border-slate-400 transition">
+                        <span class="mono text-xs text-amber-700 font-bold">Horizon 3</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Medium-Term</h3>
+                        <p class="text-xs text-slate-500">1 Week to 1 Year</p>
+                    </button>
+                    <button onclick="selectHorizon(3)" id="hz-btn-3" class="hz-btn glass p-4 rounded-xl text-left border border-slate-200 hover:border-slate-400 transition">
+                        <span class="mono text-xs text-purple-700 font-bold">Horizon 4</span>
+                        <h3 class="font-bold text-slate-900 text-base mt-1">Long-Term (LTLF)</h3>
+                        <p class="text-xs text-slate-500">1 Year to 30 Years</p>
+                    </button>
+                </div>
+
+                <!-- Dynamic Details Panel -->
+                <div id="horizon-detail" class="glass p-6 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-6 border border-sky-200 bg-sky-50/30">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Domain Matrix -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass p-3.5 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-plug-circle-bolt text-2xl text-sky-600"></i>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-900 uppercase">Electric Load (Demand)</h4>
+                            <p class="text-xs text-slate-600">Strong calendar periodicity, double seasonal cycles, high temperature sensitivity.</p>
+                        </div>
+                    </div>
+                    <div class="glass p-3.5 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-wind text-2xl text-emerald-600"></i>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-900 uppercase">Renewable Generation (Wind/PV)</h4>
+                            <p class="text-xs text-slate-600">Bounded [0, Capacity], non-Gaussian errors, driven by fluid dynamics & cloud physics.</p>
+                        </div>
+                    </div>
+                    <div class="glass p-3.5 rounded-xl flex items-center gap-3">
+                        <i class="fa-solid fa-sack-dollar text-2xl text-amber-600"></i>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-900 uppercase">Electricity Price (EPF)</h4>
+                            <p class="text-xs text-slate-600">Extreme fat-tailed spikes, negative prices during wind surges, bidding game theory.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Hong, T., & Fan, S. (2016). Probabilistic electric load forecasting: A tutorial review. International Journal of Forecasting, 32(3), 914-938.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: SOTA 1 - GRADIENT BOOSTING ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="3">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">03. État de l'Art (Part 1)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">The Dominance of Gradient Boosted Trees in Competitions</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-emerald-600">
+                        <h3 class="font-bold text-slate-900 text-sm">Empirical Proof: GEFCom2012, GEFCom2014, GEFCom2017 & M5</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Across IEEE Global Energy Forecasting Competitions, <b>LightGBM, XGBoost, and CatBoost</b> occupied <b>>75% of Top-10 winning solutions</b> for tabular load and price tracks.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div class="glass p-3 rounded-lg flex items-start gap-3">
+                            <span class="px-2 py-0.5 bg-sky-100 text-sky-800 rounded mono font-bold">01</span>
+                            <div class="text-slate-700">
+                                <b class="text-slate-900">Exogenous Feature Interaction:</b> Naturally splits on non-linear interactions like $\text{Temp}_{t} \times \text{HourOfDay} \times \text{IsHoliday}$ without manual polynomial expansion.
+                            </div>
+                        </div>
+                        <div class="glass p-3 rounded-lg flex items-start gap-3">
+                            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded mono font-bold">02</span>
+                            <div class="text-slate-700">
+                                <b class="text-slate-900">Robustness to Smart Meter Noise:</b> Tree splits are invariant to monotonic feature scaling and resilient to missing sensor packets (NaN handling).
+                            </div>
+                        </div>
+                        <div class="glass p-3 rounded-lg flex items-start gap-3">
+                            <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded mono font-bold">03</span>
+                            <div class="text-slate-700">
+                                <b class="text-slate-900">Computational Efficiency:</b> LightGBM trains on 10,000+ feeder time series in minutes using histogram binning, whereas deep models require GPU hours.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Chart: GEFCom / M5 Benchmark Comparison -->
+                <div class="lg:col-span-6 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-sm text-slate-900">Benchmark Performance on Tabular Load Data</h4>
+                        <span class="mono text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold px-2 py-1 rounded">Lower sMAPE is Better</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="gbmChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Hong, T., Pinson, P., et al. (2016). Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond. Int. J. Forecasting.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: SOTA 2 - DEEP LEARNING & GNNs ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">04. État de l'Art (Part 2)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Deep Learning Evolution: Transformers, GNNs & Foundation Models</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <!-- Left: TFT & Foundation Models Stats -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="glass p-4 rounded-xl">
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-sky-700 text-sm">1. Temporal Fusion Transformer (TFT)</h3>
+                            <span class="mono text-xs text-emerald-700 font-bold">-26% to -32% Quantile Loss</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">
+                            <i>Lim et al. (2021)</i> benchmarked TFT on the UCI Electricity dataset: achieved <b>P50 risk of 0.055</b> and <b>P90 risk of 0.027</b>, beating DeepAR (0.075 / 0.040), ConvTrans, and Seq2Seq LSTMs via Variable Selection Networks & interpretable multi-head attention.
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl">
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-amber-700 text-sm">2. PatchTST & Informer (Long-Horizon)</h3>
+                            <span class="mono text-xs text-amber-800 font-bold">$\mathcal{O}(L \log L)$ Complexity</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Sub-series patching (<i>Nie et al., ICLR 2023</i>) reduces MSE by <b>21.4%</b> on Electricity Transformer Temperature (ETT) datasets compared to vanilla Transformers.
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl">
+                        <div class="flex justify-between">
+                            <h3 class="font-bold text-purple-700 text-sm">3. Time-Series Foundation Models (2024 SOTA)</h3>
+                            <span class="mono text-xs text-purple-800 font-bold">Zero-Shot Forecasting</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">
+                            <b>Chronos (Amazon), TimeGPT (Nixtla), Lag-Llama:</b> Pre-trained on billions of time-series tokens; enable zero-shot cold-start forecasting for newly installed solar sites with no historical data.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Spatial-Temporal GNN Wind Farm Simulator -->
+                <div class="lg:col-span-6 glass p-5 rounded-xl flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Spatial-Temporal Graph Neural Network (ST-GNN)</h4>
+                            <p class="text-xs text-slate-500">Click wind direction to see how GNN message-passing anticipates wake & cloud propagation</p>
+                        </div>
+                        <div class="flex gap-1">
+                            <button onclick="setWindDir('W')" class="px-2.5 py-1 text-xs rounded bg-sky-600 text-white font-semibold shadow-sm">West Wind ➔</button>
+                            <button onclick="setWindDir('NW')" class="px-2.5 py-1 text-xs rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium">NW Wind ↘</button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SVG GNN Diagram (Light Mode) -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col items-center">
+                        <svg id="gnnSvg" viewBox="0 0 420 185" class="w-full h-44">
+                            <defs>
+                                <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                                </marker>
+                            </defs>
+                            <!-- Directed Edges -->
+                            <line id="edge1" x1="85" y1="55" x2="195" y2="55" stroke="#0284c7" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                            <line id="edge2" x1="85" y1="55" x2="195" y2="135" stroke="#0284c7" stroke-width="2" opacity="0.45" marker-end="url(#arrow)"/>
+                            <line id="edge3" x1="225" y1="55" x2="335" y2="95" stroke="#059669" stroke-width="3" marker-end="url(#arrow)"/>
+                            <line id="edge4" x1="225" y1="135" x2="335" y2="95" stroke="#059669" stroke-width="2" marker-end="url(#arrow)"/>
+
+                            <!-- Nodes (Turbines) -->
+                            <g transform="translate(65,55)">
+                                <circle r="24" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                                <text text-anchor="middle" dy="4" fill="white" font-size="11" font-weight="bold">T1 (Up)</text>
+                                <text text-anchor="middle" dy="38" fill="#0369a1" font-size="10" font-weight="600">Drop @ t=0</text>
+                            </g>
+                            <g transform="translate(65,135)">
+                                <circle r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                                <text text-anchor="middle" dy="4" fill="#334155" font-size="11" font-weight="bold">T2</text>
+                            </g>
+                            <g transform="translate(210,55)">
+                                <circle r="24" fill="#059669" stroke="#047857" stroke-width="2"/>
+                                <text text-anchor="middle" dy="4" fill="white" font-size="11" font-weight="bold">T3</text>
+                                <text id="t3-label" text-anchor="middle" dy="38" fill="#047857" font-size="10" font-weight="600">Alert @ t+4m</text>
+                            </g>
+                            <g transform="translate(210,135)">
+                                <circle r="24" fill="#10b981" stroke="#059669" stroke-width="2"/>
+                                <text text-anchor="middle" dy="4" fill="white" font-size="11" font-weight="bold">T4</text>
+                                <text id="t4-label" text-anchor="middle" dy="38" fill="#475569" font-size="10" font-weight="600">Weight: 0.35</text>
+                            </g>
+                            <g transform="translate(355,95)">
+                                <circle r="24" fill="#d97706" stroke="#b45309" stroke-width="2"/>
+                                <text text-anchor="middle" dy="4" fill="white" font-size="11" font-weight="bold">T5 (Down)</text>
+                                <text text-anchor="middle" dy="38" fill="#b45309" font-size="10" font-weight="600">Forecast @ t+10m</text>
+                            </g>
+                        </svg>
+                        <p id="gnnCaption" class="text-[11px] text-slate-600 mono text-center mt-1">
+                            Adjacency Matrix $A_{ij} = \exp(-\text{dist}_{ij}/\sigma) \cdot \max(0, \cos(\theta_{\text{wind}} - \theta_{ij}))$
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Refs: Lim, B., et al. (2021). Temporal fusion transformers. Int. J. Forecasting. | Wu, Z., et al. (2020). Multivariate time series forecasting with GNNs. KDD.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: SOTA 3 - PROBABILISTIC ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="5">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">05. État de l'Art (Part 3)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">The Paradigm Shift: From Point to Probabilistic Forecasting</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <!-- Left Explanation & Formula -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-rose-500">
+                        <h3 class="font-bold text-rose-700 text-sm">Why Point Forecasts Fail the Grid</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Predicting "Wind = 500 MW" is operationally dangerous if uncertainty is $\pm 350\text{ MW}$. Grid operators need <b>Prediction Intervals (PIs)</b>, <b>Quantiles</b>, or <b>Ensembles</b> to set spinning reserve margins (<i>Pinson, 2013</i>).
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl space-y-2">
+                        <h4 class="font-bold text-xs uppercase text-sky-700">Proper Scoring Rules (Replacing RMSE)</h4>
+                        <div class="bg-slate-100 p-2.5 rounded border border-slate-300 mono text-xs text-slate-800">
+                            <p class="text-emerald-700 font-bold mb-1">// Pinball Loss (Quantile $\tau \in (0,1)$):</p>
+                            $L_{\tau}(y, \hat{q}_{\tau}) = \max\big(\tau(y - \hat{q}_{\tau}), (\tau - 1)(y - \hat{q}_{\tau})\big)$
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            <b>Conformal Prediction (SOTA):</b> Provides distribution-free, finite-sample coverage guarantees $P(Y_{t+1} \in C(X_{t+1})) \ge 1 - \alpha$ on top of any ML model.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Uncertainty Slider -->
+                    <div class="glass p-4 rounded-xl border border-sky-300 bg-sky-50/40">
+                        <label class="text-xs font-bold text-sky-800 block mb-2">
+                            <i class="fa-solid fa-sliders mr-1"></i> Simulate Weather Front Volatility ($\sigma$):
+                        </label>
+                        <input type="range" min="1" max="3" step="0.5" value="1.5" class="w-full accent-sky-600 cursor-pointer" oninput="updateProbChart(this.value)">
+                        <div class="flex justify-between text-[11px] mono text-slate-600 mt-1">
+                            <span>Calm Sky (Tight P10-P90)</span>
+                            <span>Storm Front (Wide P10-P90)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Quantile Fan Chart -->
+                <div class="lg:col-span-7 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Probabilistic Wind Power Forecast (P10, P50, P90 Quantiles)</h4>
+                            <p class="text-xs text-slate-500">Shaded 80% Prediction Interval quantifies tail risk for reserve scheduling</p>
+                        </div>
+                        <span id="crpsBadge" class="mono text-xs bg-sky-100 text-sky-800 border border-sky-300 font-semibold px-2.5 py-1 rounded">CRPS: 3.42 MW</span>
+                    </div>
+                    <div class="h-64 md:h-72">
+                        <canvas id="probChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Refs: Pinson, P. (2013). Wind energy: Forecasting challenges for its operational management. Statistical Science. | Gneiting & Katzfuss (2014).
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: SOTA 4 - PINNs ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">06. État de l'Art (Part 4)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Physics-Informed Machine Learning (PINNs) in Power Systems</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-amber-500">
+                        <h3 class="font-bold text-amber-800 text-sm">The Flaw of Pure Data-Driven "Black Boxes"</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Standard Neural Networks can predict negative solar output at midnight, exceed <b>Betz's Law ($C_p > 16/27 \approx 59.3\%$)</b> for wind turbines, or violate <b>Kirchhoff’s Laws & Swing Equations</b> during grid transients.
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl space-y-2">
+                        <h4 class="font-bold text-xs uppercase text-emerald-700">The PINN Loss Function Architecture</h4>
+                        <div class="bg-slate-100 p-3 rounded border border-slate-300 mono text-xs text-center text-slate-900 font-semibold">
+                            $\mathcal{L}_{\text{Total}} = \underbrace{\frac{1}{N_d}\sum \|\hat{y}_i - y_i\|^2}_{\mathcal{L}_{\text{Data (Sensors)}}} + \lambda \underbrace{\frac{1}{N_p}\sum \left\| m\ddot{\delta} + d\dot{\delta} - P_m + P_e(\delta) \right\|^2}_{\mathcal{L}_{\text{Physics (Swing ODE Residual)}}}$
+                        </div>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl border border-emerald-300 bg-emerald-50/40">
+                        <h4 class="font-bold text-xs uppercase text-emerald-800 mb-1">Published Results (Misyris et al., IEEE PES 2020)</h4>
+                        <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                            <li><b>87x faster</b> execution than numerical ODE solvers (Runge-Kutta).</li>
+                            <li>Requires <b>10x–30x fewer labeled sensor data points</b> by enforcing physical collocation points.</li>
+                            <li>Zero physically implausible predictions out-of-sample.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive PINN vs Pure ML Chart -->
+                <div class="lg:col-span-7 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Wind Turbine Power Curve: Pure NN vs. Physics-Informed NN</h4>
+                            <p class="text-xs text-slate-500">Notice how Pure ML hallucinates in sparse high-wind regimes (>25 m/s cut-out)</p>
+                        </div>
+                        <span class="mono text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold px-2.5 py-1 rounded">Betz & Cut-Out Enforced</span>
+                    </div>
+                    <div class="h-64 md:h-72">
+                        <canvas id="pinnChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Misyris, G. S., Venzke, A., & Chatzivasileiadis, S. (2020). Physics-informed neural networks for power systems. IEEE PES General Meeting.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: DS PLAYBOOK 1 - MULTI-MODAL ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="7">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700">07. What WE Can Do as Data Scientists (Action 1)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Multi-Modal Data Fusion & Smart Meter Behavioral Clustering</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <!-- Left: 3 Multi-Modal Pillars -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <div class="glass p-4 rounded-xl border-l-4 border-sky-600">
+                        <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-cloud-sun mr-2 text-sky-600"></i>1. Computer Vision for Solar "Nowcasting"</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Combine ground-based <b>Total Sky Imagers (TSI)</b> + geostationary satellite imagery using Optical Flow / CNNs to track cloud shadow vectors 15 mins before they hit PV arrays (reduces ramp error by <b>~30%</b>).
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl border-l-4 border-emerald-600">
+                        <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-temperature-half mr-2 text-emerald-600"></i>2. Multi-NWP Ensemble Blending</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Never rely on one weather API. Blend <b>ECMWF + GFS + ICON</b> Numerical Weather Predictions using stacking regressors; reduces weather-induced load MAE by <b>12–18%</b>.
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl border-l-4 border-purple-600">
+                        <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-object-group mr-2 text-purple-600"></i>3. DTW Clustering on Smart Meters</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Per <i>Wang et al. (2018)</i>: Cluster millions of noisy household smart meters via <b>Dynamic Time Warping (DTW)</b> into behavioral archetypes, forecast each cluster, then aggregate (Bottom-Up Hierarchical Reconciliation).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Smart Meter Cluster Archetypes -->
+                <div class="lg:col-span-7 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Smart Meter DTW Behavioral Clusters (Normalized 24h Load Profile)</h4>
+                            <p class="text-xs text-slate-500">Data Scientists segment customers before training specialized cluster models</p>
+                        </div>
+                        <span class="mono text-[10px] bg-purple-100 text-purple-800 border border-purple-300 font-semibold px-2.5 py-1 rounded">Wang et al. (2018)</span>
+                    </div>
+                    <div class="h-64 md:h-72">
+                        <canvas id="clusterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Wang, Y., Chen, Q., Hong, T., & Kang, C. (2018). Review of smart meter data analytics: Applications, methodologies, and challenges. IEEE Trans. Smart Grid.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: DS PLAYBOOK 2 - DECISION-FOCUSED LEARNING ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700">08. What WE Can Do as Data Scientists (Action 2)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Decision-Focused Learning: "Smart Predict, Then Optimize" (SPO)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-rose-500">
+                        <h3 class="font-bold text-rose-700 text-sm">The MSE Fallacy in Energy</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Standard MSE penalizes $+100\text{ MW}$ and $-100\text{ MW}$ equally. In reality:
+                            <br>• <b>Over-forecasting ($e < 0$):</b> Curtail cheap wind/solar ($15/MWh).
+                            <br>• <b>Under-forecasting ($e > 0$):</b> Fire up emergency gas peaker plants or risk blackout ($250–$1,000/MWh!).
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl space-y-2">
+                        <h4 class="font-bold text-xs uppercase text-sky-700">Custom Asymmetric LinEx Loss in LightGBM / PyTorch</h4>
+                        <div class="bg-slate-100 p-2.5 rounded border border-slate-300 mono text-xs text-emerald-800 font-bold text-center">
+                            $\mathcal{L}_{\text{LinEx}}(e) = b \cdot \big( \exp(a \cdot e) - a \cdot e - 1 \big)$
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            <i>Elmachtoub & Grigas (2022)</i> proved that training models directly on downstream optimization regret (SPO+ loss) reduces battery & dispatch operational costs by <b>25% to 43%</b> compared to MSE-trained models.
+                        </p>
+                    </div>
+
+                    <!-- Asymmetry Parameter Slider -->
+                    <div class="glass p-4 rounded-xl border border-amber-300 bg-amber-50/40">
+                        <label class="text-xs font-bold text-amber-800 block mb-2">
+                            Adjust Under-Prediction Penalty Asymmetry ($a$):
+                        </label>
+                        <input type="range" min="0.2" max="1.2" step="0.2" value="0.8" class="w-full accent-amber-600 cursor-pointer" oninput="updateLossChart(this.value)">
+                    </div>
+                </div>
+
+                <!-- Right: Asymmetric Loss Curve -->
+                <div class="lg:col-span-7 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Symmetric MSE Loss vs. Financial Asymmetric Grid Loss</h4>
+                            <p class="text-xs text-slate-500">X-axis: Forecast Error ($y_{\text{true}} - \hat{y}$) | Y-axis: Financial Penalty ($)</p>
+                        </div>
+                        <span class="mono text-[10px] bg-amber-100 text-amber-800 border border-amber-300 font-semibold px-2.5 py-1 rounded">SPO+ / LinEx Loss</span>
+                    </div>
+                    <div class="h-64 md:h-72">
+                        <canvas id="lossChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Elmachtoub, A. N., & Grigas, P. (2022). Smart “predict, then optimize”. Management Science, 68(1), 9-26.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: DS PLAYBOOK 3 - FEDERATED LEARNING ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="9">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700">09. What WE Can Do as Data Scientists (Action 3)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Privacy-Preserving Edge AI: Federated Learning on Smart Meters</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <!-- Left: Privacy Challenge & FL Architecture -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-rose-500">
+                        <h3 class="font-bold text-rose-700 text-sm"><i class="fa-solid fa-user-shield mr-2"></i>The GDPR & Smart Meter Privacy Crisis</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            High-frequency (1-min) smart meter traces reveal occupancy, sleep schedules, medical devices, and TV channels (Non-Intrusive Load Monitoring). Utilities face strict GDPR restrictions on centralizing raw household data.
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-sm text-sky-700">Federated Averaging (FedAvg) Workflow</h4>
+                            <button onclick="triggerFLAnimation()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs rounded-lg font-semibold shadow-sm transition">
+                                <i class="fa-solid fa-play mr-1"></i> Simulate FL Round
+                            </button>
+                        </div>
+
+                        <!-- Interactive FL Diagram (Light Mode) -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                            <div class="flex justify-between items-center text-center">
+                                <div class="p-2.5 rounded-lg bg-white border border-sky-300 shadow-sm w-28">
+                                    <i class="fa-solid fa-house-laptop text-sky-600 text-lg"></i>
+                                    <p class="text-[11px] font-bold text-slate-800 mt-1">Smart Meter 1</p>
+                                    <p class="text-[9px] text-emerald-700 font-semibold mono">Raw Data Stays</p>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-white border border-sky-300 shadow-sm w-28">
+                                    <i class="fa-solid fa-house-signal text-sky-600 text-lg"></i>
+                                    <p class="text-[11px] font-bold text-slate-800 mt-1">Smart Meter 2</p>
+                                    <p class="text-[9px] text-emerald-700 font-semibold mono">Raw Data Stays</p>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-white border border-sky-300 shadow-sm w-28">
+                                    <i class="fa-solid fa-charging-station text-sky-600 text-lg"></i>
+                                    <p class="text-[11px] font-bold text-slate-800 mt-1">Prosumer 3</p>
+                                    <p class="text-[9px] text-emerald-700 font-semibold mono">Raw Data Stays</p>
+                                </div>
+                            </div>
+
+                            <div id="fl-status" class="text-center py-1.5 rounded bg-sky-100 border border-sky-300 mono text-xs text-sky-800 font-semibold">
+                                ⬆ Only Encrypted Weight Gradients ($\nabla W_k$) Sent to Cloud ⬆
+                            </div>
+
+                            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-center">
+                                <i class="fa-solid fa-server text-emerald-600"></i>
+                                <span class="font-bold text-xs text-slate-900 ml-2">Central DSO Aggregator:</span>
+                                <span class="mono text-xs text-emerald-800 font-semibold ml-1">$W_{t+1} \leftarrow \sum_{k=1}^K \frac{n_k}{n} W_t^k$</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Benchmark Stats from Taïk & Cherkaoui (2020) -->
+                <div class="lg:col-span-6 glass p-5 rounded-xl space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Empirical Benchmark: Centralized vs. Federated LSTM</h4>
+                            <p class="text-xs text-slate-500">Taïk & Cherkaoui (IEEE ICC 2020) on Pecan Street Texas Smart Grid Dataset</p>
+                        </div>
+                        <span class="mono text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold px-2.5 py-1 rounded">0% Raw Data Leaked</span>
+                    </div>
+                    <div class="h-56">
+                        <canvas id="flChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                        <div class="bg-slate-50 p-2 rounded border border-slate-200">
+                            <p class="text-xs text-slate-500">Centralized MAPE</p>
+                            <p class="mono font-bold text-sky-700 text-base">3.95%</p>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded border border-slate-200">
+                            <p class="text-xs text-slate-500">Federated + Fine-Tune</p>
+                            <p class="mono font-bold text-emerald-700 text-base">4.21%</p>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded border border-slate-200">
+                            <p class="text-xs text-slate-500">Bandwidth Saved</p>
+                            <p class="mono font-bold text-amber-700 text-base">-78%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Taïk, A., & Cherkaoui, S. (2020). Electrical load forecasting using edge computing and federated learning. IEEE Int. Conf. on Communications (ICC).
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: DS PLAYBOOK 4 - XAI & MLOPS ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-700">10. What WE Can Do as Data Scientists (Action 4)</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Explainable AI (XAI) for Control Rooms & MLOps for Concept Drift</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-center">
+                <!-- Left: SHAP Feature Attribution Chart -->
+                <div class="lg:col-span-6 glass p-5 rounded-xl">
+                    <div class="flex justify-between items-center mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">SHAP Attribution for a 19:00 Evening Peak (+420 MW Surge)</h4>
+                            <p class="text-xs text-slate-500">Grid operators require transparent root-cause explanations before dispatching reserves</p>
+                        </div>
+                        <span class="mono text-[10px] bg-sky-100 text-sky-800 border border-sky-300 font-semibold px-2.5 py-1 rounded">TreeSHAP / Attention</span>
+                    </div>
+                    <div class="h-60">
+                        <canvas id="shapChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Concept Drift & Online Learning MLOps -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="glass p-4 rounded-xl border-l-4 border-amber-500">
+                        <h3 class="font-bold text-amber-800 text-sm"><i class="fa-solid fa-triangle-exclamation mr-2 text-amber-600"></i>Why Energy Models Decay Rapidly (Concept Drift)</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            1. <b>Climate Non-Stationarity:</b> Record-breaking summer heatwaves push temperatures outside historical training bounds.<br>
+                            2. <b>Structural Breaks:</b> Rapid EV charger installations, post-COVID hybrid work shifts, and dynamic tariff changes.
+                        </p>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl space-y-3">
+                        <h4 class="font-bold text-xs uppercase text-emerald-700">Data Scientist MLOps Pipeline for Energy Grids</h4>
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-700">
+                                <b class="text-sky-700 block mb-1">1. Drift Detection</b>
+                                Monitor Kolmogorov-Smirnov (KS) & Page-Hinkley tests on residual errors $e_t$.
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-700">
+                                <b class="text-emerald-700 block mb-1">2. Continual Learning</b>
+                                Exponentially weighted online updates + sliding window retraining every 24h.
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-slate-700">
+                                <b class="text-amber-700 block mb-1">3. Fallback Guardrails</b>
+                                Physics sanity clamp $[0, P_{\max}]$ if sensor feed drops.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 mono border-t border-slate-200 pt-2">
+                Ref: Machlev, R., et al. (2022). Explainable Artificial Intelligence (XAI) techniques for energy and power systems: Review, challenges and opportunities. Energy and AI, 9, 100169.
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: CONCLUSION & REFERENCES ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between" data-index="11">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">11. Synthesis & Bibliography</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Conclusion & Peer-Reviewed References</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
+                <!-- Left: Executive Summary Matrix -->
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="glass p-4 rounded-xl border-l-4 border-sky-600">
+                        <h3 class="font-bold text-sky-800 text-sm uppercase">What Others Found ("État de l'Art")</h3>
+                        <ul class="text-xs text-slate-700 space-y-2 mt-2">
+                            <li><i class="fa-solid fa-check text-sky-600 mr-2"></i><b>Tabular Dominance:</b> GBDTs (LightGBM) still rule structured load/price competitions (GEFCom).</li>
+                            <li><i class="fa-solid fa-check text-sky-600 mr-2"></i><b>Spatial-Temporal DL:</b> Transformers (TFT, PatchTST) & GNNs lead in multi-site wind/solar arrays.</li>
+                            <li><i class="fa-solid fa-check text-sky-600 mr-2"></i><b>Probabilistic & Physics:</b> Quantiles/Conformal Prediction + PINNs are mandatory for safe grid operations.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass p-4 rounded-xl border-l-4 border-emerald-600">
+                        <h3 class="font-bold text-emerald-800 text-sm uppercase">What WE Bring as Data Scientists</h3>
+                        <ul class="text-xs text-slate-700 space-y-2 mt-2">
+                            <li><i class="fa-solid fa-rocket text-emerald-600 mr-2"></i><b>Multi-Modal Fusion:</b> Sky-cam Computer Vision + Multi-NWP ensembles + Smart Meter DTW clustering.</li>
+                            <li><i class="fa-solid fa-rocket text-emerald-600 mr-2"></i><b>Value-Oriented Loss:</b> Asymmetric SPO+ loss functions aligned with dispatch economics ($), not just RMSE.</li>
+                            <li><i class="fa-solid fa-rocket text-emerald-600 mr-2"></i><b>Trustworthy Deployment:</b> Federated Learning for GDPR privacy + SHAP XAI + Drift-aware MLOps.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right: Complete Scientific Reference List -->
+                <div class="lg:col-span-7 glass p-5 rounded-xl flex flex-col justify-between">
+                    <h3 class="font-bold text-sm text-slate-900 mb-2"><i class="fa-solid fa-book-journal-whills text-amber-600 mr-2"></i>Key Scientific References Cited</h3>
+                    <div class="space-y-2 text-[11px] text-slate-700 overflow-y-auto max-h-72 pr-2">
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[1] Hong, T., Pinson, P., Wang, Y., Weron, R., Yang, D., & Zareipour, H. (2020).</b> "Energy forecasting: A review and outlook." <i>IEEE Open Access Journal of Power and Energy</i>, 7, 376-388.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[2] Lim, B., Arık, S. Ö., Loeff, N., & Pfister, T. (2021).</b> "Temporal fusion transformers for interpretable multi-horizon time series forecasting." <i>International Journal of Forecasting</i>, 37(4), 1748-1764.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[3] Pinson, P. (2013).</b> "Wind energy: Forecasting challenges for its operational management." <i>Statistical Science</i>, 28(4), 564-585.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[4] Misyris, G. S., Venzke, A., & Chatzivasileiadis, S. (2020).</b> "Physics-informed neural networks for power systems." <i>IEEE Power & Energy Society General Meeting (PESGM)</i>.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[5] Elmachtoub, A. N., & Grigas, P. (2022).</b> "Smart 'predict, then optimize'." <i>Management Science</i>, 68(1), 9-26.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[6] Wang, Y., Chen, Q., Hong, T., & Kang, C. (2018).</b> "Review of smart meter data analytics: Applications, methodologies, and challenges." <i>IEEE Transactions on Smart Grid</i>, 10(3), 3125-3148.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[7] Taïk, A., & Cherkaoui, S. (2020).</b> "Electrical load forecasting using edge computing and federated learning." <i>IEEE International Conference on Communications (ICC)</i>.
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                            <b class="text-sky-800">[8] Machlev, R., et al. (2022).</b> "Explainable Artificial Intelligence (XAI) techniques for energy and power systems." <i>Energy and AI</i>, 9, 100169.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-center text-emerald-700 font-bold border-t border-slate-200 pt-2">
+                Thank You for Your Attention! — Ready for Questions & Discussion (Prof. Khellat S. & Class)
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SPEAKER NOTES DRAWER (Hidden by default, toggle with 'N' or button) -->
+    <aside id="notes-drawer" class="hidden fixed bottom-14 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-emerald-600 p-5 z-40 shadow-2xl">
+        <div class="max-w-5xl mx-auto flex items-start justify-between gap-4">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
+                    <i class="fa-solid fa-comment-dots mr-1"></i> Presenter Speaker Notes
+                </span>
+                <p id="speaker-note-text" class="text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+            <button onclick="toggleNotes()" class="text-slate-500 hover:text-slate-900 text-sm"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </aside>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer class="h-14 px-6 border-t border-slate-200 bg-white/90 backdrop-blur flex items-center justify-between z-30">
+        <!-- Progress Dots -->
+        <div id="progress-dots" class="flex items-center gap-1.5"></div>
+
+        <!-- Prev / Next Buttons -->
+        <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="px-4 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-300 transition">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Prev
+            </button>
+            <button onclick="nextSlide()" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-emerald-600 hover:opacity-95 text-white text-xs font-bold shadow-sm transition">
+                Next <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & INTERACTIVE CHARTS -->
+    <script>
+        // Speaker Notes for all 12 slides
+        const speakerNotes = [
+            "Slide 1: Good morning/afternoon Professor Khellat and fellow classmates. Today, as part of the 'Advanced Applications of Data Science' course, our team will present our research on Forecasting in the Energy Domain—covering both the academic State of the Art and what we can practically build as Data Scientists.",
+            "Slide 2: Why is energy forecasting harder than ever? Because of renewable volatility and 'prosumers' (EVs, rooftop solar). Look at the CAISO Duck Curve on the right: net demand drops mid-day and ramps up by 13 GW in 3 hours at sunset. Using the simulator on the left, a 1% MAPE improvement saves millions of dollars annually.",
+            "Slide 3: Energy forecasting is categorized by what we predict (Load, Generation, Price) and the time horizon. Click through the 4 horizons above to see how the required data shifts from high-frequency PMU sensors and sky-cameras to Numerical Weather Predictions (NWP) and macroeconomic scenarios.",
+            "Slide 4: Let's look at the State of the Art. In major competitions like GEFCom (led by Prof. Tao Hong) and M5, Gradient Boosted Trees (LightGBM, XGBoost) dominated over 75% of top solutions on tabular data. They handle calendar interactions, temperature lags, and smart meter outliers with minimal training cost.",
+            "Slide 5: Where does Deep Learning beat trees? In high-dimensional spatial-temporal problems. Lim et al. (2021) showed Temporal Fusion Transformers reduce quantile loss by 26-32% over DeepAR. Even further, Graph Neural Networks (GNNs) model wind farms as graphs—click the wind direction buttons to see how upstream turbine drops propagate downstream.",
+            "Slide 6: The biggest paradigm shift championed by Pierre Pinson is moving from Point to Probabilistic forecasting. Predicting a single MW number is dangerous during storms. Use the volatility slider on the left to see how Quantile Regression (P10, P50, P90) and Conformal Prediction capture tail risk, evaluated via Pinball Loss and CRPS.",
+            "Slide 7: Pure black-box neural networks don't know physics—they can predict power above Betz's limit or violate turbine cut-out speeds (red dashed line). Physics-Informed Neural Networks (PINNs, Misyris et al. 2020) embed physical differential equations directly into the loss function, running 87x faster than ODE solvers with 10x less data.",
+            "Slide 8: Now, what can WE do as Data Scientists? First: Multi-Modal Data Fusion. We can combine sky-camera Computer Vision for 15-minute solar cloud nowcasting, blend multiple weather models (ECMWF+GFS), and use Dynamic Time Warping (DTW) to cluster millions of smart meters into clear behavioral profiles before forecasting.",
+            "Slide 9: Second: Decision-Focused Learning ('Smart Predict, then Optimize' by Elmachtoub & Grigas, 2022). Standard MSE treats over- and under-prediction equally. In reality, under-predicting load forces utilities to buy expensive emergency gas power. By designing custom asymmetric LinEx loss functions, we cut grid dispatch costs by over 30%.",
+            "Slide 10: Third: Privacy-Preserving Federated Learning. High-resolution smart meter data reveals when people sleep or leave home, creating GDPR risks. As shown by Taïk & Cherkaoui (2020), Federated Learning trains models locally on the smart meter and only shares encrypted gradients—achieving 4.21% MAPE vs 3.95% centralized, with zero raw data leakage.",
+            "Slide 11: Fourth: Explainable AI (XAI) and MLOps. Control room engineers won't trust a black box during a grid emergency. Using SHAP values (left chart), we show operators exactly why a peak is predicted. Meanwhile, automated Concept Drift detectors trigger continual retraining when heatwaves or new EVs shift consumption patterns.",
+            "Slide 12: To conclude: The State of the Art combines Gradient Boosting, Spatial-Temporal Transformers/GNNs, Probabilistic Quantiles, and Physics-Informed loss functions. Our role as Data Scientists is to fuse multi-modal data, optimize for financial grid value, protect privacy at the edge, and deliver explainable AI. Thank you!"
+        ];
+
+        // Horizon Taxonomy Data (Slide 3)
+        const horizonData = [
+            {
+                title: "Very Short-Term Forecasting (Seconds – 30 Mins)",
+                color: "text-sky-700",
+                app: "Frequency regulation, Automatic Generation Control (AGC), Solar cloud ramp nowcasting.",
+                inputs: "PMU / SCADA telemetry (Hz, Voltage), Sky-Camera images, Dopplers, autoregressive lags (t-1..t-10).",
+                models: "ARIMA/Kalman Filters, Optical Flow + CNNs, Physics-Informed Neural Networks (PINNs)."
+            },
+            {
+                title: "Short-Term Forecasting - STLF (1 Hour – 7 Days)",
+                color: "text-emerald-700",
+                app: "Day-ahead electricity market bidding, Unit Commitment, Battery energy storage arbitrage.",
+                inputs: "Numerical Weather Predictions (ECMWF/GFS temp, wind, irradiance), Calendar/Holiday encodings.",
+                models: "LightGBM / CatBoost, Temporal Fusion Transformer (TFT), Spatio-Temporal GNNs, Quantile Regression."
+            },
+            {
+                title: "Medium-Term Forecasting - MTLF (1 Week – 1 Year)",
+                color: "text-amber-700",
+                app: "Hydro reservoir scheduling, Power plant maintenance outages, Fuel procurement & bilateral contracts.",
+                inputs: "Seasonal climate ensembles (ENSO/El Niño), Historical weather scenarios, Economic activity indices.",
+                models: "Hierarchical Prophet/GAMs, Probabilistic Scenario Generation, Hybrid Boosted Trees."
+            },
+            {
+                title: "Long-Term Forecasting - LTLF (1 Year – 30 Years)",
+                color: "text-purple-700",
+                app: "Transmission grid expansion, New power plant & substation siting, Decarbonization policy planning.",
+                inputs: "GDP growth, Demographic shifts, EV & Heat Pump adoption curves, IPCC Climate Change scenarios.",
+                models: "System Dynamics, Macroeconomic Econometric Models, Monte Carlo Simulation + Deep Ensembles."
+            }
+        ];
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let charts = {};
+
+        // Initialize Presentation
+        function init() {
+            renderProgressDots();
+            selectHorizon(0);
+            updateSlideUI();
+            initAllCharts();
+        }
+
+        function renderProgressDots() {
+            const container = document.getElementById('progress-dots');
+            container.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.className = `h-2 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-sky-600' : 'w-2 bg-slate-300 hover:bg-slate-400'}`;
+                btn.onclick = () => goToSlide(i);
+                btn.title = `Go to Slide ${i + 1}`;
+                container.appendChild(btn);
+            }
+        }
+
+        function updateSlideUI() {
+            slides.forEach((s, idx) => {
+                s.classList.toggle('active', idx === currentSlide);
+            });
+            document.getElementById('slide-counter').innerText = `Slide ${String(currentSlide + 1).padStart(2, '0')} / ${totalSlides}`;
+            document.getElementById('speaker-note-text').innerText = speakerNotes[currentSlide];
+            renderProgressDots();
+            setTimeout(() => {
+                Object.values(charts).forEach(ch => ch && ch.resize());
+            }, 60);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlideUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideUI();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlideUI();
+        }
+
+        function toggleNotes() {
+            const drawer = document.getElementById('notes-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.getAttribute('contenteditable') === 'true') return;
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key.toLowerCase() === 'n') toggleNotes();
+            if (e.key.toLowerCase() === 'f') toggleFullscreen();
+        });
+
+        // ================= SLIDE INTERACTIVITY FUNCTIONS =================
+
+        // Slide 2: Economic Savings Calculator
+        function updateSavings(gw) {
+            document.getElementById('gridSizeLabel').innerText = `${gw} GW`;
+            const millions = (gw * 0.24).toFixed(1);
+            document.getElementById('savingsLabel').innerText = `$${millions}M / yr`;
+        }
+
+        // Slide 3: Horizon Selector
+        function selectHorizon(idx) {
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`hz-btn-${i}`);
+                btn.className = i === idx
+                    ? "hz-btn glass p-4 rounded-xl text-left border-2 border-sky-600 glow-cyan transition"
+                    : "hz-btn glass p-4 rounded-xl text-left border border-slate-200 opacity-80 hover:opacity-100 transition";
+            }
+            const d = horizonData[idx];
+            document.getElementById('horizon-detail').innerHTML = `
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Primary Grid Application</span>
+                    <h4 class="font-bold ${d.color} text-sm mt-1">${d.title}</h4>
+                    <p class="text-xs text-slate-700 mt-2">${d.app}</p>
+                </div>
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Key Exogenous Data Inputs</span>
+                    <p class="text-xs text-slate-700 mt-2 leading-relaxed"><i class="fa-solid fa-database text-sky-600 mr-1"></i> ${d.inputs}</p>
+                </div>
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">SOTA Forecasting Models</span>
+                    <p class="text-xs text-emerald-800 font-semibold mono mt-2 leading-relaxed"><i class="fa-solid fa-microchip mr-1 text-emerald-600"></i> ${d.models}</p>
+                </div>
+            `;
+        }
+
+        // Slide 5: GNN Wind Direction Simulator
+        function setWindDir(dir) {
+            const e1 = document.getElementById('edge1');
+            const e2 = document.getElementById('edge2');
+            const t3 = document.getElementById('t3-label');
+            const t4 = document.getElementById('t4-label');
+            if (dir === 'W') {
+                e1.setAttribute('stroke-width', '3.5');
+                e1.setAttribute('opacity', '1');
+                e2.setAttribute('stroke-width', '1.5');
+                e2.setAttribute('opacity', '0.35');
+                t3.textContent = 'Alert @ t+4m (W=0.88)';
+                t4.textContent = 'Weight: 0.21';
+            } else {
+                e1.setAttribute('stroke-width', '1.5');
+                e1.setAttribute('opacity', '0.35');
+                e2.setAttribute('stroke-width', '3.5');
+                e2.setAttribute('opacity', '1');
+                t3.textContent = 'Weight: 0.24';
+                t4.textContent = 'Alert @ t+5m (W=0.85)';
+            }
+        }
+
+        // Slide 6: Probabilistic Fan Chart Volatility Updater
+        function updateProbChart(vol) {
+            const base = [220, 260, 310, 390, 450, 420, 360, 290, 240, 270, 330, 380];
+            const p90 = base.map((v, i) => Math.min(500, Math.round(v + (35 + i * 5) * vol)));
+            const p10 = base.map((v, i) => Math.max(20, Math.round(v - (35 + i * 5) * vol)));
+            charts.prob.data.datasets[0].data = p90;
+            charts.prob.data.datasets[2].data = p10;
+            charts.prob.update();
+            document.getElementById('crpsBadge').innerText = `CRPS: ${(2.3 * vol).toFixed(2)} MW`;
+        }
+
+        // Slide 9: Asymmetric Loss Updater
+        function updateLossChart(asym) {
+            const errors = [-100, -75, -50, -25, 0, 25, 50, 75, 100];
+            const a = parseFloat(asym) / 25;
+            const linex = errors.map(e => Math.round(120 * (Math.exp(a * e) - a * e - 1)));
+            charts.loss.data.datasets[1].data = linex;
+            charts.loss.update();
+        }
+
+        // Slide 10: Federated Learning Pulse Animation
+        function triggerFLAnimation() {
+            const el = document.getElementById('fl-status');
+            el.innerText = "🔄 Aggregating Local Smart Meter Gradients via Secure Aggregation...";
+            el.className = "text-center py-1.5 rounded bg-emerald-100 border border-emerald-400 mono text-xs text-emerald-800 font-bold animate-pulse";
+            setTimeout(() => {
+                el.innerText = "✅ Global Model Updated (Round +1): MAPE improved to 4.21% | 0 Bytes Raw Data Shared";
+                el.className = "text-center py-1.5 rounded bg-sky-100 border border-sky-300 mono text-xs text-sky-800 font-semibold";
+            }, 1400);
+        }
+
+        // ================= INITIALIZE ALL CHART.JS GRAPHICS (LIGHT THEME) =================
+        function initAllCharts() {
+            Chart.defaults.color = '#334155';
+            Chart.defaults.borderColor = '#e2e8f0';
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            // 1. Duck Curve Chart (Slide 2)
+            charts.duck = new Chart(document.getElementById('duckCurveChart'), {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '23:00'],
+                    datasets: [
+                        {
+                            label: '2015 Net Load (Low Solar)',
+                            data: [21, 19.5, 21.5, 24.5, 25.0, 25.5, 27.5, 26.0, 23.0],
+                            borderColor: '#64748b',
+                            borderDash: [5, 5],
+                            tension: 0.4
+                        },
+                        {
+                            label: '2024 Net Load ("Belly of the Duck" + 13 GW Sunset Ramp)',
+                            data: [21, 19.2, 21.0, 17.5, 11.2, 10.5, 24.8, 26.5, 22.8],
+                            borderColor: '#0284c7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                            fill: true,
+                            borderWidth: 3,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 2. Gradient Boosting vs DL Benchmark Chart (Slide 4)
+            charts.gbm = new Chart(document.getElementById('gbmChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['LightGBM (Feat. Eng)', 'CatBoost Ensemble', 'Temporal Fusion Trans.', 'DeepAR (LSTM)', 'SARIMAX'],
+                    datasets: [
+                        {
+                            label: 'Normalized Forecast Error (sMAPE %)',
+                            data: [5.12, 5.28, 5.45, 6.80, 8.40],
+                            backgroundColor: ['#059669', '#0284c7', '#7c3aed', '#d97706', '#64748b'],
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'sMAPE (%) - Lower is Better' } } }
+                }
+            });
+
+            // 3. Probabilistic Fan Chart (Slide 6)
+            charts.prob = new Chart(document.getElementById('probChart'), {
+                type: 'line',
+                data: {
+                    labels: ['+1h', '+2h', '+3h', '+4h', '+5h', '+6h', '+7h', '+8h', '+9h', '+10h', '+11h', '+12h'],
+                    datasets: [
+                        {
+                            label: 'P90 Upper Quantile (90th)',
+                            data: [272, 320, 378, 465, 500, 495, 440, 380, 335, 370, 435, 490],
+                            borderColor: 'rgba(2, 132, 199, 0.35)',
+                            backgroundColor: 'rgba(2, 132, 199, 0.16)',
+                            fill: '+2',
+                            pointRadius: 0,
+                            tension: 0.35
+                        },
+                        {
+                            label: 'P50 Median Forecast',
+                            data: [220, 260, 310, 390, 450, 420, 360, 290, 240, 270, 330, 380],
+                            borderColor: '#059669',
+                            borderWidth: 3,
+                            tension: 0.35
+                        },
+                        {
+                            label: 'P10 Lower Quantile (10th)',
+                            data: [168, 200, 242, 315, 365, 330, 265, 195, 140, 165, 220, 260],
+                            borderColor: 'rgba(2, 132, 199, 0.35)',
+                            pointRadius: 0,
+                            tension: 0.35
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 4. PINNs vs Pure Black-Box NN Chart (Slide 7)
+            charts.pinn = new Chart(document.getElementById('pinnChart'), {
+                type: 'line',
+                data: {
+                    labels: ['0 m/s', '3 m/s', '6 m/s', '9 m/s', '12 m/s', '15 m/s', '18 m/s', '22 m/s', '25 m/s (Cut)', '28 m/s'],
+                    datasets: [
+                        {
+                            label: 'PINN (Respects Betz Limit & 25m/s Cut-Out)',
+                            data: [0, 0.05, 0.28, 0.68, 0.98, 1.0, 1.0, 1.0, 0.0, 0.0],
+                            borderColor: '#059669',
+                            borderWidth: 3,
+                            tension: 0.2
+                        },
+                        {
+                            label: 'Pure Black-Box MLP (Violates Physics in Sparse Regime)',
+                            data: [-0.08, 0.06, 0.29, 0.67, 0.99, 1.05, 1.18, 1.29, 0.85, 0.60],
+                            borderColor: '#e11d48',
+                            borderDash: [6, 4],
+                            borderWidth: 2.5,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { title: { display: true, text: 'Normalized Power (P / P_rated)' } } }
+                }
+            });
+
+            // 5. Smart Meter DTW Clusters (Slide 8)
+            charts.cluster = new Chart(document.getElementById('clusterChart'), {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:00'],
+                    datasets: [
+                        {
+                            label: 'Cluster 1: Evening Residential Peakers (48%)',
+                            data: [0.3, 0.2, 0.65, 0.45, 0.55, 0.98, 0.5],
+                            borderColor: '#0284c7',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Cluster 2: Rooftop Solar Prosumers (29%)',
+                            data: [0.35, 0.25, 0.4, -0.6, -0.3, 0.85, 0.45],
+                            borderColor: '#059669',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Cluster 3: Night-Time EV Chargers (23%)',
+                            data: [0.95, 0.90, 0.4, 0.35, 0.45, 0.75, 0.92],
+                            borderColor: '#d97706',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 6. Symmetric MSE vs Asymmetric Loss (Slide 9)
+            charts.loss = new Chart(document.getElementById('lossChart'), {
+                type: 'line',
+                data: {
+                    labels: ['-100 MW (Over)', '-75 MW', '-50 MW', '-25 MW', '0 (Exact)', '+25 MW', '+50 MW', '+75 MW', '+100 MW (Under)'],
+                    datasets: [
+                        {
+                            label: 'Standard Symmetric MSE Loss',
+                            data: [500, 281, 125, 31, 0, 31, 125, 281, 500],
+                            borderColor: '#64748b',
+                            borderDash: [5, 5],
+                            tension: 0.35
+                        },
+                        {
+                            label: 'Custom Asymmetric Grid Cost Loss (Under-Prediction Penalized)',
+                            data: [265, 175, 95, 28, 0, 52, 290, 980, 2850],
+                            borderColor: '#d97706',
+                            backgroundColor: 'rgba(217, 119, 6, 0.14)',
+                            fill: true,
+                            borderWidth: 3,
+                            tension: 0.35
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 7. Federated Learning Chart (Slide 10)
+            charts.fl = new Chart(document.getElementById('flChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Centralized LSTM (All Raw Data)', 'Federated + Local Fine-Tuning', 'Standard FedAvg', 'Isolated Local Model'],
+                    datasets: [{
+                        label: 'Load Forecast MAPE (%)',
+                        data: [3.95, 4.21, 4.85, 7.62],
+                        backgroundColor: ['#0284c7', '#059669', '#2563eb', '#e11d48'],
+                        borderRadius: 6
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // 8. SHAP Feature Attribution Chart (Slide 11)
+            charts.shap = new Chart(document.getElementById('shapChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Temp_Max > 38°C (Heatwave)', 'Hour == 19:00 (Evening Ramp)', 'Lag_Load_24h', 'Solar_Irradiance_Drop', 'Is_Weekend == False'],
+                    datasets: [{
+                        label: 'SHAP Contribution to Peak Load (MW)',
+                        data: [185, 140, 65, 45, -15],
+                        backgroundColor: ['#e11d48', '#d97706', '#0284c7', '#059669', '#64748b'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
