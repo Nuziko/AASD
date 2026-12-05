@@ -87,7 +87,7 @@
         <!-- Slide Quick Jump & Controls -->
         <div class="flex items-center gap-3">
             <span id="slide-counter" class="mono text-xs bg-sky-50 text-sky-700 font-semibold px-3 py-1.5 rounded-full border border-sky-200">
-                Slide 01 / 12
+                Slide 01 / 13
             </span>
             <button onclick="toggleNotes()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium border border-slate-300 transition" title="Shortcut: N">
                 <i class="fa-solid fa-microphone-lines mr-1 text-emerald-600"></i> Notes
@@ -880,9 +880,58 @@
                 </div>
             </div>
 
-            <div class="text-xs text-center text-emerald-700 font-bold border-t border-slate-200 pt-2">
-                Thank You for Your Attention! — Ready for Questions & Discussion (Prof. Khellat S. & Class)
+            <div class="text-xs text-center text-slate-500 font-semibold border-t border-slate-200 pt-2">
+                Click Next or press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-800 text-[10px]">➔</kbd> for Discussion & Q&A Slide
             </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: THANK YOU & Q&A ==================== -->
+        <section class="slide w-full max-w-6xl h-full flex-col justify-between py-4" data-index="12">
+            <!-- Top Banner -->
+            <div class="flex justify-between items-center glass px-6 py-3 rounded-xl border-l-4 border-l-emerald-600">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">12. Discussion & Q&A</span>
+                <span class="mono text-xs text-slate-500">Course: Advanced Applications of Data Science</span>
+            </div>
+
+            <!-- Center Q&A Hero Card -->
+            <div class="my-auto text-center max-w-4xl mx-auto space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-600 via-teal-600 to-emerald-600 text-white flex items-center justify-center text-3xl mx-auto shadow-lg glow-emerald">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-sky-800 to-emerald-700 bg-clip-text text-transparent">
+                        Thank You for Your Attention!
+                    </h1>
+                    <p class="text-lg text-slate-600 font-medium">
+                        We welcome questions, critiques, and discussion from <b class="text-slate-900">Prof. Khellat S.</b> and the audience.
+                    </p>
+                </div>
+
+                <!-- Discussion Starters for Professor / Classroom -->
+                <div class="glass p-5 rounded-2xl text-left border border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Suggested Discussion Topics:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                            <b class="text-sky-800 block mb-1"><i class="fa-solid fa-atom text-sky-600 mr-1"></i> 1. PINNs Trade-offs</b>
+                            How to dynamically tune the physics penalty weight $\lambda$ during grid transients vs sensor noise?
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                            <b class="text-emerald-800 block mb-1"><i class="fa-solid fa-scale-unbalanced text-emerald-600 mr-1"></i> 2. Asymmetric Economics</b>
+                            Integrating day-ahead spot market penalty curves directly into PyTorch / LightGBM custom objectives.
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                            <b class="text-purple-800 block mb-1"><i class="fa-solid fa-shield-halved text-purple-600 mr-1"></i> 3. Edge Privacy (FL)</b>
+                            Handling non-IID smart meter data drifts across households under Differential Privacy budgets.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+           
         </section>
 
     </main>
@@ -930,7 +979,8 @@
             "Slide 9: Second: Decision-Focused Learning ('Smart Predict, then Optimize' by Elmachtoub & Grigas, 2022). Standard MSE treats over- and under-prediction equally. In reality, under-predicting load forces utilities to buy expensive emergency gas power. By designing custom asymmetric LinEx loss functions, we cut grid dispatch costs by over 30%.",
             "Slide 10: Third: Privacy-Preserving Federated Learning. High-resolution smart meter data reveals when people sleep or leave home, creating GDPR risks. As shown by Taïk & Cherkaoui (2020), Federated Learning trains models locally on the smart meter and only shares encrypted gradients—achieving 4.21% MAPE vs 3.95% centralized, with zero raw data leakage.",
             "Slide 11: Fourth: Explainable AI (XAI) and MLOps. Control room engineers won't trust a black box during a grid emergency. Using SHAP values (left chart), we show operators exactly why a peak is predicted. Meanwhile, automated Concept Drift detectors trigger continual retraining when heatwaves or new EVs shift consumption patterns.",
-            "Slide 12: To conclude: The State of the Art combines Gradient Boosting, Spatial-Temporal Transformers/GNNs, Probabilistic Quantiles, and Physics-Informed loss functions. Our role as Data Scientists is to fuse multi-modal data, optimize for financial grid value, protect privacy at the edge, and deliver explainable AI. Thank you!"
+            "Slide 12: To synthesize: The State of the Art combines Gradient Boosting for tabular pipelines, Spatial-Temporal Transformers/GNNs for renewable grids, and Physics-Informed Probabilistic loss functions. Our value as Data Scientists is bridging this gap to build robust, explainable, and financially optimal solutions.",
+            "Slide 13: Thank you very much for your time and attention! My teammates and I are now completely open to questions and feedback from Professor Khellat S. and the class."
         ];
 
         const horizonData = [
