@@ -13,6 +13,21 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
+    <!-- MathJax Configuration & Script for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -46,7 +61,11 @@
             border-radius: 4px;
             cursor: text;
         }
-        /* Custom scrollbar for inner content */
+        /* Fix MathJax font rendering and overflow */
+        mjx-container {
+            font-size: 105% !important;
+            outline: none !important;
+        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -89,7 +108,7 @@
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-building-columns text-sky-600 text-xl"></i>
                     <div>
-                        <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">University </p>
+                        <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">University / Institution (Click to Edit)</p>
                         <h3 contenteditable="true" class="font-bold text-slate-900 text-sm md:text-base">University of Science & Technology - Dept. of Computer Science</h3>
                     </div>
                 </div>
@@ -103,7 +122,7 @@
             <div class="my-auto text-center max-w-4xl mx-auto space-y-5">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 border border-sky-300 text-sky-800 text-xs font-bold tracking-wide uppercase">
                     <span class="w-2 h-2 rounded-full bg-sky-600 animate-ping"></span>
-                    State of the Art & Practical Playbook
+                    State of the Art ("État de l'Art") & Practical Playbook
                 </div>
                 <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-slate-900 via-sky-800 to-emerald-700 bg-clip-text text-transparent">
                     Forecasting in the Energy Domain
@@ -125,13 +144,13 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="md:col-span-2 glass p-4 rounded-xl">
                     <p class="text-xs uppercase tracking-wider text-sky-700 font-bold mb-2">
-                        <i class="fa-solid fa-users mr-1"></i> Presented By Team Members :
+                        <i class="fa-solid fa-users mr-1"></i> Presented By Team Members (Click names to edit):
                     </p>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
-                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">1. Messous Chabane</div>
-                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">2. Hadj Yahia Douaa</div>
-                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">3. Sameur Hiba </div>
-                    <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">4. Arab Saleh</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">1. Team Member 1</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">2. Team Member 2</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">3. Team Member 3</div>
+                        <div contenteditable="true" class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 font-semibold text-center text-slate-800">4. Team Member 4</div>
                     </div>
                 </div>
                 <div class="glass p-4 rounded-xl flex flex-col justify-center border-r-4 border-r-emerald-600">
@@ -417,7 +436,7 @@
                             </g>
                         </svg>
                         <p id="gnnCaption" class="text-[11px] text-slate-600 mono text-center mt-1">
-                            Adjacency Matrix $A_{ij} = \exp(-\text{dist}_{ij}/\sigma) \cdot \max(0, \cos(\theta_{\text{wind}} - \theta_{ij}))$
+                            Adjacency Matrix: $A_{ij} = \exp(-\text{dist}_{ij}/\sigma) \cdot \max(0, \cos(\theta_{\text{wind}} - \theta_{ij}))$
                         </p>
                     </div>
                 </div>
@@ -449,10 +468,10 @@
                         <h4 class="font-bold text-xs uppercase text-sky-700">Proper Scoring Rules (Replacing RMSE)</h4>
                         <div class="bg-slate-100 p-2.5 rounded border border-slate-300 mono text-xs text-slate-800">
                             <p class="text-emerald-700 font-bold mb-1">// Pinball Loss (Quantile $\tau \in (0,1)$):</p>
-                            $L_{\tau}(y, \hat{q}_{\tau}) = \max\big(\tau(y - \hat{q}_{\tau}), (\tau - 1)(y - \hat{q}_{\tau})\big)$
+                            $$L_{\tau}(y, \hat{q}_{\tau}) = \max\big(\tau(y - \hat{q}_{\tau}), (\tau - 1)(y - \hat{q}_{\tau})\big)$$
                         </div>
                         <p class="text-xs text-slate-600">
-                            <b>Conformal Prediction (SOTA):</b> Provides distribution-free, finite-sample coverage guarantees $P(Y_{t+1} \in C(X_{t+1})) \ge 1 - \alpha$ on top of any ML model.
+                            <b>Conformal Prediction (SOTA):</b> Provides distribution-free coverage guarantee: $P(Y_{t+1} \in C(X_{t+1})) \ge 1 - \alpha$.
                         </p>
                     </div>
 
@@ -508,7 +527,7 @@
                     <div class="glass p-4 rounded-xl space-y-2">
                         <h4 class="font-bold text-xs uppercase text-emerald-700">The PINN Loss Function Architecture</h4>
                         <div class="bg-slate-100 p-3 rounded border border-slate-300 mono text-xs text-center text-slate-900 font-semibold">
-                            $\mathcal{L}_{\text{Total}} = \underbrace{\frac{1}{N_d}\sum \|\hat{y}_i - y_i\|^2}_{\mathcal{L}_{\text{Data (Sensors)}}} + \lambda \underbrace{\frac{1}{N_p}\sum \left\| m\ddot{\delta} + d\dot{\delta} - P_m + P_e(\delta) \right\|^2}_{\mathcal{L}_{\text{Physics (Swing ODE Residual)}}}$
+                            $$\mathcal{L}_{\text{Total}} = \underbrace{\frac{1}{N_d}\sum \|\hat{y}_i - y_i\|^2}_{\mathcal{L}_{\text{Data (Sensors)}}} + \lambda \underbrace{\frac{1}{N_p}\sum \left\| m\ddot{\delta} + d\dot{\delta} - P_m + P_e(\delta) \right\|^2}_{\mathcal{L}_{\text{Physics (Swing ODE Residual)}}}$$
                         </div>
                     </div>
 
@@ -615,7 +634,7 @@
                     <div class="glass p-4 rounded-xl space-y-2">
                         <h4 class="font-bold text-xs uppercase text-sky-700">Custom Asymmetric LinEx Loss in LightGBM / PyTorch</h4>
                         <div class="bg-slate-100 p-2.5 rounded border border-slate-300 mono text-xs text-emerald-800 font-bold text-center">
-                            $\mathcal{L}_{\text{LinEx}}(e) = b \cdot \big( \exp(a \cdot e) - a \cdot e - 1 \big)$
+                            $$\mathcal{L}_{\text{LinEx}}(e) = b \cdot \big( \exp(a \cdot e) - a \cdot e - 1 \big)$$
                         </div>
                         <p class="text-xs text-slate-600">
                             <i>Elmachtoub & Grigas (2022)</i> proved that training models directly on downstream optimization regret (SPO+ loss) reduces battery & dispatch operational costs by <b>25% to 43%</b> compared to MSE-trained models.
@@ -703,7 +722,7 @@
                             <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-center">
                                 <i class="fa-solid fa-server text-emerald-600"></i>
                                 <span class="font-bold text-xs text-slate-900 ml-2">Central DSO Aggregator:</span>
-                                <span class="mono text-xs text-emerald-800 font-semibold ml-1">$W_{t+1} \leftarrow \sum_{k=1}^K \frac{n_k}{n} W_t^k$</span>
+                                <span class="mono text-xs text-emerald-800 font-semibold ml-1">$$W_{t+1} \leftarrow \sum_{k=1}^K \frac{n_k}{n} W_t^k$$</span>
                             </div>
                         </div>
                     </div>
@@ -897,9 +916,8 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC & INTERACTIVE CHARTS -->
+    <!-- JAVASCRIPT LOGIC, CHARTS & MATHJAX RE-RENDER -->
     <script>
-        // Speaker Notes for all 12 slides
         const speakerNotes = [
             "Slide 1: Good morning/afternoon Professor Khellat and fellow classmates. Today, as part of the 'Advanced Applications of Data Science' course, our team will present our research on Forecasting in the Energy Domain—covering both the academic State of the Art and what we can practically build as Data Scientists.",
             "Slide 2: Why is energy forecasting harder than ever? Because of renewable volatility and 'prosumers' (EVs, rooftop solar). Look at the CAISO Duck Curve on the right: net demand drops mid-day and ramps up by 13 GW in 3 hours at sunset. Using the simulator on the left, a 1% MAPE improvement saves millions of dollars annually.",
@@ -915,13 +933,12 @@
             "Slide 12: To conclude: The State of the Art combines Gradient Boosting, Spatial-Temporal Transformers/GNNs, Probabilistic Quantiles, and Physics-Informed loss functions. Our role as Data Scientists is to fuse multi-modal data, optimize for financial grid value, protect privacy at the edge, and deliver explainable AI. Thank you!"
         ];
 
-        // Horizon Taxonomy Data (Slide 3)
         const horizonData = [
             {
                 title: "Very Short-Term Forecasting (Seconds – 30 Mins)",
                 color: "text-sky-700",
                 app: "Frequency regulation, Automatic Generation Control (AGC), Solar cloud ramp nowcasting.",
-                inputs: "PMU / SCADA telemetry (Hz, Voltage), Sky-Camera images, Dopplers, autoregressive lags (t-1..t-10).",
+                inputs: "PMU / SCADA telemetry (Hz, Voltage), Sky-Camera images, Dopplers, autoregressive lags ($t-1..t-10$).",
                 models: "ARIMA/Kalman Filters, Optical Flow + CNNs, Physics-Informed Neural Networks (PINNs)."
             },
             {
@@ -952,7 +969,12 @@
         const totalSlides = slides.length;
         let charts = {};
 
-        // Initialize Presentation
+        function retypesetMath() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
         function init() {
             renderProgressDots();
             selectHorizon(0);
@@ -979,6 +1001,7 @@
             document.getElementById('slide-counter').innerText = `Slide ${String(currentSlide + 1).padStart(2, '0')} / ${totalSlides}`;
             document.getElementById('speaker-note-text').innerText = speakerNotes[currentSlide];
             renderProgressDots();
+            retypesetMath();
             setTimeout(() => {
                 Object.values(charts).forEach(ch => ch && ch.resize());
             }, 60);
@@ -1016,7 +1039,6 @@
             }
         }
 
-        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (document.activeElement.getAttribute('contenteditable') === 'true') return;
             if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
@@ -1025,16 +1047,12 @@
             if (e.key.toLowerCase() === 'f') toggleFullscreen();
         });
 
-        // ================= SLIDE INTERACTIVITY FUNCTIONS =================
-
-        // Slide 2: Economic Savings Calculator
         function updateSavings(gw) {
             document.getElementById('gridSizeLabel').innerText = `${gw} GW`;
             const millions = (gw * 0.24).toFixed(1);
             document.getElementById('savingsLabel').innerText = `$${millions}M / yr`;
         }
 
-        // Slide 3: Horizon Selector
         function selectHorizon(idx) {
             for (let i = 0; i < 4; i++) {
                 const btn = document.getElementById(`hz-btn-${i}`);
@@ -1058,9 +1076,9 @@
                     <p class="text-xs text-emerald-800 font-semibold mono mt-2 leading-relaxed"><i class="fa-solid fa-microchip mr-1 text-emerald-600"></i> ${d.models}</p>
                 </div>
             `;
+            retypesetMath();
         }
 
-        // Slide 5: GNN Wind Direction Simulator
         function setWindDir(dir) {
             const e1 = document.getElementById('edge1');
             const e2 = document.getElementById('edge2');
@@ -1083,7 +1101,6 @@
             }
         }
 
-        // Slide 6: Probabilistic Fan Chart Volatility Updater
         function updateProbChart(vol) {
             const base = [220, 260, 310, 390, 450, 420, 360, 290, 240, 270, 330, 380];
             const p90 = base.map((v, i) => Math.min(500, Math.round(v + (35 + i * 5) * vol)));
@@ -1094,7 +1111,6 @@
             document.getElementById('crpsBadge').innerText = `CRPS: ${(2.3 * vol).toFixed(2)} MW`;
         }
 
-        // Slide 9: Asymmetric Loss Updater
         function updateLossChart(asym) {
             const errors = [-100, -75, -50, -25, 0, 25, 50, 75, 100];
             const a = parseFloat(asym) / 25;
@@ -1103,24 +1119,22 @@
             charts.loss.update();
         }
 
-        // Slide 10: Federated Learning Pulse Animation
         function triggerFLAnimation() {
             const el = document.getElementById('fl-status');
-            el.innerText = "🔄 Aggregating Local Smart Meter Gradients via Secure Aggregation...";
+            el.innerHTML = "🔄 Aggregating Local Smart Meter Gradients via Secure Aggregation...";
             el.className = "text-center py-1.5 rounded bg-emerald-100 border border-emerald-400 mono text-xs text-emerald-800 font-bold animate-pulse";
             setTimeout(() => {
-                el.innerText = "✅ Global Model Updated (Round +1): MAPE improved to 4.21% | 0 Bytes Raw Data Shared";
+                el.innerHTML = "✅ Global Model Updated (Round +1): MAPE improved to 4.21% | 0 Bytes Raw Data Shared";
                 el.className = "text-center py-1.5 rounded bg-sky-100 border border-sky-300 mono text-xs text-sky-800 font-semibold";
             }, 1400);
         }
 
-        // ================= INITIALIZE ALL CHART.JS GRAPHICS (LIGHT THEME) =================
         function initAllCharts() {
             Chart.defaults.color = '#334155';
             Chart.defaults.borderColor = '#e2e8f0';
             Chart.defaults.font.family = "'Inter', sans-serif";
 
-            // 1. Duck Curve Chart (Slide 2)
+            // 1. Duck Curve Chart
             charts.duck = new Chart(document.getElementById('duckCurveChart'), {
                 type: 'line',
                 data: {
@@ -1147,7 +1161,7 @@
                 options: { responsive: true, maintainAspectRatio: false }
             });
 
-            // 2. Gradient Boosting vs DL Benchmark Chart (Slide 4)
+            // 2. GBM Benchmark
             charts.gbm = new Chart(document.getElementById('gbmChart'), {
                 type: 'bar',
                 data: {
@@ -1168,7 +1182,7 @@
                 }
             });
 
-            // 3. Probabilistic Fan Chart (Slide 6)
+            // 3. Probabilistic Fan Chart
             charts.prob = new Chart(document.getElementById('probChart'), {
                 type: 'line',
                 data: {
@@ -1202,7 +1216,7 @@
                 options: { responsive: true, maintainAspectRatio: false }
             });
 
-            // 4. PINNs vs Pure Black-Box NN Chart (Slide 7)
+            // 4. PINN Chart
             charts.pinn = new Chart(document.getElementById('pinnChart'), {
                 type: 'line',
                 data: {
@@ -1232,7 +1246,7 @@
                 }
             });
 
-            // 5. Smart Meter DTW Clusters (Slide 8)
+            // 5. Cluster Chart
             charts.cluster = new Chart(document.getElementById('clusterChart'), {
                 type: 'line',
                 data: {
@@ -1261,7 +1275,7 @@
                 options: { responsive: true, maintainAspectRatio: false }
             });
 
-            // 6. Symmetric MSE vs Asymmetric Loss (Slide 9)
+            // 6. Loss Chart
             charts.loss = new Chart(document.getElementById('lossChart'), {
                 type: 'line',
                 data: {
@@ -1288,7 +1302,7 @@
                 options: { responsive: true, maintainAspectRatio: false }
             });
 
-            // 7. Federated Learning Chart (Slide 10)
+            // 7. Federated Learning Chart
             charts.fl = new Chart(document.getElementById('flChart'), {
                 type: 'bar',
                 data: {
@@ -1303,7 +1317,7 @@
                 options: { responsive: true, maintainAspectRatio: false }
             });
 
-            // 8. SHAP Feature Attribution Chart (Slide 11)
+            // 8. SHAP Chart
             charts.shap = new Chart(document.getElementById('shapChart'), {
                 type: 'bar',
                 data: {
